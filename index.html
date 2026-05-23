@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Job Portal</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+<body>
+
+    <div class="navbar">
+        Job Portal
+    </div>
+
+    <div class="hero">
+
+        <h1>Find Your Dream Job</h1>
+
+        <p>Search and apply for jobs easily.</p>
+
+    </div>
+
+    <div class="jobs-container">
+
+        {% for job in jobs %}
+
+        <div class="job-card">
+
+            <h2>{{ job.title }}</h2>
+
+            <h3>{{ job.company }}</h3>
+
+            <p><b>Location:</b> {{ job.location }}</p>
+
+            <p><b>Salary:</b> {{ job.salary }}</p>
+
+            <p>{{ job.description }}</p>
+
+            <button>Apply Now</button>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>
